@@ -6,7 +6,7 @@ public class StackQueue<T> { // T is set as the tpye of the Deque: this is actua
     private LinkedList<T> list = new LinkedList<T>(); // Generic type linked list
     private int tog; // Toggle between use as a stack, queue, or deque
     
-    public Deque(int tog) { // user sets queue, stack, or deque
+    public StackQueue(int tog) { // user sets queue, stack, or deque
         this.tog = tog; // 0 = stack, 1 = queue, 2 = deque
     }
     
@@ -25,7 +25,7 @@ public class StackQueue<T> { // T is set as the tpye of the Deque: this is actua
 
     public T remove() { // remove method for queue: return the item at the head (top of the queue), remove
         if(tog == 1 || tog == 2) {
-            T returnVal = list.remove(0) 
+            T returnVal = list.remove(0);
             return returnVal;
         } else {
             throw new NoSuchMethodError("Remove method only applies for stack or deque.");
@@ -45,8 +45,8 @@ public class StackQueue<T> { // T is set as the tpye of the Deque: this is actua
         if(tog != 2) {
             throw new NoSuchMethodError("Suppklied arguments for peek only apply to deque");
         } else {
-            if(top) {return list.get(list.size()-1)}
-            else {return list.get(0)}
+            if(top) {return list.get(list.size()-1);}
+            else {return list.get(0);}
         }
     }
 }
