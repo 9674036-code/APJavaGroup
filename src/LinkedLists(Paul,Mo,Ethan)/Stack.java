@@ -1,4 +1,4 @@
-package LinkedListProject;
+// Mo Spiegel | 4B | 12/3/26
 
 public class Stack<T> extends Deque<T> {
     
