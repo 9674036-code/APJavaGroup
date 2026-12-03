@@ -31,13 +31,14 @@ public class StackQueue<T> { // T is set as the tpye of the Deque: this is actua
             throw new NoSuchMethodError("Remove method only applies for stack or deque.");
         }
     }
-
     
     public T peek() {
         if(tog == 0)
             return list.get(list.size()-1);
-        else
+        else if (tog == 1)
             return list.get(0);
+        else
+            throw new NoSuchMethodError("Must supply top argument for deque");
     }
 
     // overloading method for deque only: has both the queue and the stack peek behaviors
