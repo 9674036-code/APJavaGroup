@@ -1,4 +1,5 @@
-package LinkedListProject;
+// Mo Spiegel | 4B | 12/3/26
+
 import java.util.LinkedList;
 
 public class Deque<T> { // T is set as the tpye of the Deque: this is actually the syntax controling instantiation like ArrayList<type>
