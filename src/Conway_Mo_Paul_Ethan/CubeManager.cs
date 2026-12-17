@@ -35,7 +35,7 @@ public class CubeManager : MonoBehaviour
             cubes.Add(listList);// adds list of lists of cubes to the list of lists of lists of cubes
           
         }
-        
+        // Discovered how to go through the 3d list. 
         //  for(int x = 0; x < cubes.Count; x++)
         // {
         //     for(int y = 0; y < cubes[x].Count; y++)
@@ -63,7 +63,7 @@ public class CubeManager : MonoBehaviour
             {
                 for(int z = 0; z < cubes[x][y].Count; z++)
                 {
-                    int neihbors = rayCasting(cubes[x][y][z].gameObject.transform.position);
+                    int neihbors = rayCasting(cubes[x][y][z].gameObject.transform.position); // Inputs every position of active cubes to raycast to see if they should live or not
                     if(neihbors < 2 || neihbors > 3) 
                     {
                         Destroy(cubes[x][y][z].gameObject);
