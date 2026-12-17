@@ -33,10 +33,14 @@ public class Conway3D {
 
         System.out.println(Arrays.deepToString(activeX.toArray()));
 
+        int remainActive;
+        int activate;
         for(int[]coord:activeX){
+            remainActive=0;
+            activate=0;
             for(int[]next : activeX.subSet(coord, new int[]{coord[0]+2,Integer.MAX_VALUE,Integer.MAX_VALUE})){
                 if(Math.abs(next[1]-coord[1])<2&&Math.abs(next[2]-coord[2])<2&&Math.abs(next[0]-coord[0])<2){
-
+                    remainActive=remainActive+1;
                 }
             }
         }
