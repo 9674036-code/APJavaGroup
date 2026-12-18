@@ -1,3 +1,5 @@
+# Mo Spiegel | 4B 
+
 from pathlib import Path
 import copy
 
