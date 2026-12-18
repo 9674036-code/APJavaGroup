@@ -1,3 +1,5 @@
+// Ethan Tang | 4B
+
 import java.util.*;
 
 public class Conway3D {
