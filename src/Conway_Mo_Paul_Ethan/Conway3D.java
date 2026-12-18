@@ -1,4 +1,4 @@
-// Ethan Tang | 4B
+//Ethan Tang 4B
 
 import java.util.*;
 
@@ -10,6 +10,7 @@ public class Conway3D {
         if (c != 0) return c;
         return Arrays.compare(a, b);
     });
+    public static HashMap<int[],int[]> prevVote = new HashMap<>();
     public static ArrayList<int[]> nextActive = new ArrayList<>();
     public static ArrayList<int[]> activatingCubes = new ArrayList<>();
     public static ArrayList<int[]>blackList=new ArrayList<>();
@@ -35,16 +36,14 @@ public class Conway3D {
                 remainActive=0;
                 activatingCubes.clear();
                 activatingCubes.add(coord);
-                for(int[]next : activeX.subSet(coord, new int[]{coord[0]+2,Integer.MAX_VALUE,Integer.MAX_VALUE})){
+                for(int[]next : activeX.subSet(coord, false,new int[]{coord[0]+2,Integer.MAX_VALUE,Integer.MAX_VALUE},true)){
                     if(Math.abs(next[1]-coord[1])<3 && Math.abs(next[2]-coord[2])<3 && Math.abs(next[0]-coord[0])<3){
                         activatingCubes.add(next);
                     }if(Math.abs(next[1]-coord[1])<2 && Math.abs(next[2]-coord[2])<2 && Math.abs(next[0]-coord[0])<2){
                         remainActive=remainActive+1;
                     }
                 }
-                if(remainActive==2 || remainActive == 3){
-                    nextActive.add(coord);
-                }
+
                 if(activatingCubes.size()==3){
     
                     for(int i2= Math.max(activatingCubes.get(0)[0],Math.max(activatingCubes.get(1)[0],activatingCubes.get(2)[0]))-1 ; i2<=Math.min(activatingCubes.get(0)[0],Math.min(activatingCubes.get(1)[0],activatingCubes.get(2)[0]))+1;i2++){
@@ -57,6 +56,11 @@ public class Conway3D {
 
                 }else if(activatingCubes.size()>3){
                     findCross();
+                }
+
+                if(remainActive==2 || remainActive == 3){
+                    nextActive.add(coord);
+                    blackList.removeIf(arr->Arrays.equals(arr,coord));
                 }
             }
             activeX.clear();
